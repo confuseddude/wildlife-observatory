@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Planet — Where the World's Threatened Animals Live</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23c67139%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body data-search>
+<div class="field-noise"></div>
+<header id="site-header"></header>
+
+<section class="home-grid" style="position:relative;display:grid;grid-template-columns:minmax(280px,0.9fr) minmax(0,1.45fr) 268px;min-height:min(86vh,860px);border-bottom:1px solid var(--color-divider)">
+  <div style="position:relative;z-index:30;padding:54px 0 40px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:36px">
+    <div class="field-hero" style="padding:0">
+      <div class="eyebrow"><span>THREATENED SPECIES BY REGION</span><span>—</span><span>IUCN RED LIST VIA GBIF</span></div>
+      <h1>THE<br>LIVING<br>PLANET</h1>
+      <p>Observe. Understand. Protect.</p>
+    </div>
+    <div style="max-width:330px">
+      <div style="font-size:10px;letter-spacing:0.2em;font-weight:600;opacity:0.5;margin-bottom:12px">FILTER BY GROUP</div>
+      <div id="chip-row" class="chip-row" style="margin-bottom:16px"></div>
+      <div style="font-size:10px;letter-spacing:0.2em;font-weight:600;opacity:0.5;margin-bottom:12px">FILTER BY STATUS</div>
+      <div id="status-row" class="chip-row" style="margin-bottom:26px"></div>
+      <div id="stat-grid" class="stat-grid"></div>
+    </div>
+  </div>
+
+  <div class="globe-stage">
+    <field-globe style="position:absolute;inset:0"></field-globe>
+    <div class="globe-hints"><span>DRAG TO ROTATE</span><span>SCROLL TO ZOOM</span><span>CLICK A COUNTRY</span></div>
+    <div class="globe-legend">
+      <div class="row"><span class="dot" style="background:var(--color-accent)"></span>COUNTRY — SIZE = THREATENED SPECIES</div>
+      <div class="row" style="opacity:.7">FILTER A STATUS TO RECOLOUR</div>
+    </div>    <button id="reset-view" class="ghost-btn" style="position:absolute;right:14px;bottom:18px">RESET VIEW</button>
+  </div>
+
+  <aside class="signal-index">
+    <div class="signal-index-head"><span>REGION INDEX</span><span id="visible-count"></span></div>
+    <div id="signal-list" class="signal-index-body" style="max-height:min(72vh,720px)"></div>
+  </aside>
+</section>
+
+<section style="padding:56px 40px 30px">
+  <div class="section-head" style="padding:0 0 14px">
+    <h2>Critically endangered, most documented</h2>
+    <span class="meta"><a href="species.html">BROWSE ALL SPECIES →</a></span>
+  </div>
+  <div id="featured" class="feature-row" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;align-items:start;padding-top:18px"></div>
+  <p style="font-size:12px;opacity:.6;max-width:640px;margin-top:26px;line-height:1.6">Markers show countries where a species has been <em>recorded</em> in GBIF (historical sightings, specimens and surveys) — not live positions and not population counts. Species are a sample: the most-recorded threatened species in each group.</p>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/data.js"></script>
+<script src="globe.js"></script>
+<script src="assets/species-panel.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/monitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-11-12T16:55:12.038Z",
+  "durationSeconds": 994,
+  "speciesFetched": 600,
+  "speciesWritten": 600,
+  "regionsWritten": 237,
+  "unmappedCountryLinks": 631,
+  "withPhoto": 502,
+  "perGroup": 40,
+  "sources": [
+    {
+      "name": "GBIF",
+      "url": "https://www.gbif.org",
+      "use": "IUCN category, taxonomy, occurrence records by country"
+    },
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org",
+      "use": "species descriptions and photographs (CC BY-SA)"
+    },
+    {
+      "name": "Natural Earth",
+      "url": "https://www.naturalearthdata.com",
+      "use": "country names and map coordinates (public domain)"
+    }
+  ],
+  "errorCount": 0,
+  "errors": []
+}

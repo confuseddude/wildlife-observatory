@@ -1,0 +1,14 @@
+{
+  "name": "wildlife-observatory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Where are the world's threatened animals recorded? Real GBIF/IUCN data on an interactive globe.",
+  "scripts": {
+    "ingest": "node scripts/ingest.mjs",
+    "ingest:smoke": "PER_GROUP=3 OUT_DIR=.tmp-smoke node scripts/ingest.mjs",
+    "test": "node --test",
+    "serve": "npx --yes serve site -l 8934"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map — Living Planet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23c67139%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<style>
+  .map-wrap { position: relative; height: calc(100vh - 78px); min-height: 520px; }
+  .map-toolbar { position: absolute; top: 18px; left: 18px; z-index: 30; display: grid; gap: 8px; max-width: min(620px, 70vw); }
+  @media (max-width: 760px) { .map-toolbar { max-width: calc(100vw - 36px); } .globe-legend { top: auto; bottom: 56px; } }
+</style>
+</head>
+<body data-search>
+<div class="field-noise"></div>
+<header id="site-header"></header>
+
+<div class="map-wrap globe-stage">
+  <div class="map-toolbar">
+    <div id="chip-row" class="chip-row"></div>
+    <div id="status-row" class="chip-row"></div>
+  </div>
+  <field-globe style="position:absolute;inset:0"></field-globe>
+  <div class="globe-hints" style="left:18px;bottom:44px"><span>DRAG TO ROTATE</span><span>SCROLL TO ZOOM</span><span>CLICK A COUNTRY FOR ITS SPECIES</span></div>
+  <div class="globe-legend">
+      <div class="row"><span class="dot" style="background:var(--color-accent)"></span>COUNTRY — SIZE = THREATENED SPECIES</div>
+      <div class="row" style="opacity:.7">FILTER A STATUS TO RECOLOUR</div>
+    </div>  <button id="reset-view" class="ghost-btn" style="position:absolute;right:14px;bottom:18px">RESET VIEW</button>
+  <div id="match-count" style="position:absolute;left:18px;bottom:18px;font-size:9.5px;letter-spacing:0.16em;font-weight:600;opacity:0.6"></div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="globe.js"></script>
+<script src="assets/species-panel.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/monitor.js"></script>
+</body>
+</html>

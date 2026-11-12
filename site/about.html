@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Living Planet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23c67139%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .about-body { padding: 10px 40px 60px; max-width: 760px; display: grid; gap: 34px; }
+  .about-body h3 { font-size: 22px; margin: 0 0 8px; }
+  .about-body p, .about-body li { font-size: 15px; line-height: 1.7; color: var(--color-neutral-800); }
+  .about-body ul { padding-left: 20px; margin: 8px 0 0; }
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .about-card { padding: 18px 20px; border-radius: var(--radius-md); background: var(--color-surface); }
+  .about-card .k { font-size: 9px; letter-spacing: 0.16em; font-weight: 700; opacity: 0.55; margin-bottom: 6px; }
+  .about-card .v { font-family: var(--font-heading); font-size: 22px; }
+  @media (max-width: 900px) { .about-body { padding-left: 20px; padding-right: 20px; } }
+</style>
+</head>
+<body>
+<div class="field-noise"></div>
+<header id="site-header"></header>
+
+<div class="page-intro">
+  <h1>About Living Planet</h1>
+  <p>A small, honest atlas of where the world's threatened animals have been recorded — built entirely from open biodiversity data.</p>
+</div>
+
+<div class="about-body">
+  <div class="about-grid">
+    <div class="about-card"><div class="k">SPECIES CATALOGUED</div><div class="v" id="s-species">—</div></div>
+    <div class="about-card"><div class="k">COUNTRIES &amp; TERRITORIES</div><div class="v" id="s-regions">—</div></div>
+    <div class="about-card"><div class="k">WITH PHOTOS</div><div class="v" id="s-photos">—</div></div>
+    <div class="about-card"><div class="k">LAST REFRESH</div><div class="v" id="s-updated" style="font-size:18px">—</div></div>
+  </div>
+
+  <div>
+    <h3>What this shows</h3>
+    <p>For every threatened species in the catalogue — listed as <strong>Critically Endangered</strong>, <strong>Endangered</strong> or <strong>Vulnerable</strong> on the IUCN Red List — we look up the countries where it has been recorded, and plot each country on the globe sized by how many catalogued threatened species occur there.</p>
+  </div>
+
+  <div>
+    <h3>Methodology</h3>
+    <ul>
+      <li>For each group (mammals, birds, reptiles, amphibians, fish &amp; sharks, insects) and each threat category, we take the species with the most GBIF occurrence records. That is a <em>sample of the best-documented species</em>, not a complete Red List.</li>
+      <li>For each species we count GBIF records per country. A species counts towards a country if at least one present-occurrence record exists there.</li>
+      <li>A scheduled job (GitHub Actions) refreshes everything weekly; you can also run <code>npm run ingest</code> yourself.</li>
+    </ul>
+  </div>
+
+  <div>
+    <h3>Limitations — please read</h3>
+    <ul>
+      <li><strong>Not live tracking.</strong> Every point is a historical record of where a species has been documented. Nothing here shows where an individual animal is now.</li>
+      <li><strong>No population counts.</strong> Record counts reflect observer effort, not abundance. Well-surveyed countries (e.g. the US, Australia, UK) look richer than they may be.</li>
+      <li>Records can include captive or garden observations, specimens, and historical data. Ranges are only as complete as the records.</li>
+      <li>Country markers sit at a label point inside each country, not at any animal's location. Some small territories are not on the map.</li>
+      <li>Conservation status is the IUCN category as relayed by GBIF at refresh time.</li>
+    </ul>
+  </div>
+
+  <div>
+    <h3>Data sources &amp; licensing</h3>
+    <ul>
+      <li><a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> — taxonomy, IUCN categories and occurrence counts. Occurrence data are CC0 / CC BY / CC BY-NC depending on dataset; this site uses only aggregate counts.</li>
+      <li><a href="https://www.iucnredlist.org" target="_blank" rel="noopener">IUCN Red List</a> — the conservation categories themselves, accessed through GBIF's Red List integration (no IUCN API key used).</li>
+      <li><a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> — descriptions (CC BY-SA 4.0) and photographs; each photo's credit and licence is on the linked Wikipedia/Commons page.</li>
+      <li><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> — country names and label coordinates (public domain). Map land outlines: <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas</a>, rendered with D3.</li>
+    </ul>
+  </div>
+</div>
+
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  Wild.ready.then((W) => {
+    if (W.error) return;
+    document.getElementById("s-species").textContent = W.fmt(W.species.length);
+    document.getElementById("s-regions").textContent = W.fmt(W.regions.length);
+    document.getElementById("s-photos").textContent = W.fmt(W.meta.withPhoto);
+    document.getElementById("s-updated").textContent = W.updated();
+  });
+</script>
+</body>
+</html>

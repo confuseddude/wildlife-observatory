@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.tmp-smoke/
+.ingest.log
+*.log
+.DS_Store
+.claude/

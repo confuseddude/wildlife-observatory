@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Species — Living Planet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23c67139%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-search>
+<div class="field-noise"></div>
+<header id="site-header"></header>
+
+<div class="page-intro">
+  <h1>Species</h1>
+  <p>Threatened animals on the IUCN Red List — the most-documented species in each group. Search, filter by group or conservation status, and open any species for its profile and the countries where it is recorded.</p>
+</div>
+
+<div class="toolbar">
+  <div class="group"><span class="lbl">GROUP</span><div id="chip-row" class="chip-row"></div></div>
+  <div class="group"><span class="lbl">STATUS</span><div id="status-row" class="chip-row"></div></div>
+  <div class="group"><span class="lbl">SORT</span>
+    <select id="sort" class="select" aria-label="Sort species">
+      <option value="records">MOST RECORDED</option>
+      <option value="severity">MOST THREATENED FIRST</option>
+      <option value="az">NAME A–Z</option>
+      <option value="countries">WIDEST RANGE</option>
+    </select></div>
+</div>
+
+<div id="species-grid" class="species-grid"></div>
+<div class="more-wrap"><button id="more" class="ghost-btn" style="display:none">LOAD MORE</button></div>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/species-panel.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  const W = window.Wild, PAGE = 48;
+  const f = { cat: "ALL", status: "ALL", q: "", sort: "records" };
+  let shown = PAGE;
+  const $ = (id) => document.getElementById(id);
+
+  function list() {
+    const out = W.species.filter((s) => W.matchSpecies(s, f) && W.textMatch(s, f.q));
+    const sorters = {
+      records: (a, b) => b.records - a.records,
+      severity: (a, b) => W.STATUS[a.status].rank - W.STATUS[b.status].rank || b.records - a.records,
+      az: (a, b) => a.name.localeCompare(b.name),
+      countries: (a, b) => b.countries.length - a.countries.length,
+    };
+    return out.sort(sorters[f.sort]);
+  }
+
+  function chips(el, items, key) {
+    el.innerHTML = items.map(([v, l]) => '<button class="chip' + (f[key] === v ? " active" : "") + '" data-v="' + v + '">' + l + "</button>").join("");
+    el.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { f[key] = b.dataset.v; shown = PAGE; draw(); }));
+  }
+
+  function draw() {
+    chips($("chip-row"), [["ALL", "ALL"]].concat(W.CATS.map((c) => [c, c])), "cat");
+    chips($("status-row"), [["ALL", "ALL"]].concat(Object.entries(W.STATUS).map(([k, v]) => [k, v.label])), "status");
+    const all = list(), page = all.slice(0, shown);
+    $("footer-extra").textContent = page.length + " OF " + all.length + " SPECIES SHOWN";
+    $("species-grid").innerHTML = page.length ? page.map((s) =>
+      '<div class="species-card" tabindex="0" data-key="' + s.key + '"><div class="species-tile washed">' + window.SpeciesPanel.photo(s) + "</div>" +
+      '<div class="body"><div class="kicker">' + window.SpeciesPanel.pill(s.status) + "</div><h3>" + W.esc(s.name) + '</h3>' + (s.name !== s.sci ? '<div class="sci">' + W.esc(s.sci) + "</div>" : "") +
+      '<div class="place">' + W.esc(s.cat) + " · " + s.countries.length + " countries</div></div></div>").join("")
+      : '<div class="empty">No species match these filters.</div>';
+    $("more").style.display = all.length > shown ? "" : "none";
+    $("more").textContent = "LOAD MORE (" + (all.length - shown) + " REMAINING)";
+    document.querySelectorAll(".species-card").forEach((c) => {
+      const go = () => window.SpeciesPanel.openSpecies(Number(c.dataset.key));
+      c.addEventListener("click", go);
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    });
+  }
+
+  W.ready.then(() => {
+    if (W.error) { $("species-grid").innerHTML = '<div class="empty">Species data unavailable.</div>'; return; }
+    $("sort").addEventListener("change", (e) => { f.sort = e.target.value; shown = PAGE; draw(); });
+    $("more").addEventListener("click", () => { shown += PAGE; draw(); });
+    $("field-search").addEventListener("input", (e) => { f.q = e.target.value; shown = PAGE; draw(); });
+    draw();
+    const h = Number(location.hash.slice(1));
+    if (h && W.byKey.has(h)) window.SpeciesPanel.openSpecies(h);
+  });
+})();
+</script>
+</body>
+</html>

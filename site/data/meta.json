@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-16T11:13:22.993Z",
-  "durationSeconds": 151,
+  "generatedAt": "2026-11-23T12:33:36.624Z",
+  "durationSeconds": 158,
   "speciesFetched": 600,
   "speciesWritten": 600,
   "regionsWritten": 237,
-  "unmappedCountryLinks": 631,
+  "unmappedCountryLinks": 633,
   "withPhoto": 502,
   "perGroup": 40,
   "sources": [
